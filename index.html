@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنتس | منصة الطباعة الذكية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- شريط التنبيهات -->
+    <div class="glow-bar">
+        <span>🚀 اطلب مطبوعاتك الآن واستلمها خلال 48 ساعة - كود: <b>PRINT2024</b></span>
+    </div>
+
+    <header>
+        <div class="nav-wrap">
+            <div class="brand-identity" onclick="location.reload()">
+                <div class="logo-circle">P</div>
+                <div class="brand-text">
+                    <h1>PRINTNES</h1>
+                    <span>Digital Solutions</span>
+                </div>
+            </div>
+
+            <div class="smart-search">
+                <input type="text" placeholder="ابحث عن: كروت، بروشور، علب هدايا...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-tools">
+                <div class="tool"><i class="far fa-user-circle"></i></div>
+                <div class="tool cart" onclick="openDrawer()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-dot" class="badge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- القسم الرئيسي المطور (Hero Section) -->
+        <section class="premium-hero">
+            <div class="hero-inner">
+                <!-- المحتوى النصي -->
+                <div class="hero-content">
+                    <span class="glass-badge">إصدار 2024 ✨</span>
+                    <h1 class="hero-title">مطبوعاتك.. <br>بجودة <span class="accent-text">لا تُضاهى</span></h1>
+                    <p class="hero-desc">حلول طباعية متكاملة للشركات والأفراد بأحدث التقنيات العالمية. نعتني بأدق
+                        التفاصيل لنبرز جمال علامتك التجارية.</p>
+
+                    <div class="hero-action-group">
+                        <button class="btn-glow" onclick="scrollToGrid()">ابدأ الطلب الآن</button>
+                        <button class="btn-glass" onclick="window.open('https://wa.me/968XXXXXXX')">استشارة
+                            مجانية</button>
+                    </div>
+
+                    <!-- إحصائيات سريعة تحت الأزرار لإعطاء ثقة -->
+                    <div class="hero-mini-stats">
+                        <div class="m-stat"><b>+10k</b><span>عميل سعيد</span></div>
+                        <div class="m-stat"><b>24h</b><span>تنفيذ سريع</span></div>
+                    </div>
+                </div>
+
+                <!-- الجزء البصري (Mockup) -->
+                <div class="hero-visual">
+                    <div class="blob-bg"></div>
+                    <!-- يمكنك وضع صورة بوكسات أو كروت هنا -->
+                    <img src="images/pexels-leeloothefirst-8970685.jpg"
+                        alt="Printnes Samples" class="floating-img">
+
+                    <!-- عناصر ديكورية تقنية -->
+                    <div class="tech-card c1"><span>دقة عالية</span></div>
+                    <div class="tech-card c2"><span>خامات فاخرة</span></div>
+                </div>
+            </div>
+        </section>
+        <!-- الأقسام الرئيسية -->
+        <section class="premium-categories">
+            <h2 class="sec-title-center">الأقسام الرئيسية</h2>
+            <div class="cats-scroll-wrapper" id="main-cats-render">
+                <div class="cat-item-card" onclick="filterShop('بوكسات')">
+                    <div class="icon-wrap"><i class="fas fa-box-open"></i></div>
+                    <span>طباعة بوكسات</span>
+                </div>
+                <div class="cat-item-card" onclick="filterShop('ورقيات')">
+                    <div class="icon-wrap"><i class="fas fa-file-invoice"></i></div>
+                    <span>مطبوعات ورقية</span>
+                </div>
+                <div class="cat-item-card" onclick="filterShop('ملصقات')">
+                    <div class="icon-wrap"><i class="fas fa-sticky-note"></i></div>
+                    <span>طباعة ملصقات</span>
+                </div>
+                <div class="cat-item-card" onclick="filterShop('هدايا')">
+                    <div class="icon-wrap"><i class="fas fa-gift"></i></div>
+                    <span>تغليف وهدايا</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- شبكة المنتجات -->
+        <section class="main-shop">
+            <h2 class="sec-title">الأكثر مبيعاً</h2>
+            <div class="products-grid" id="products-render">
+                <!-- المنتجات من الجافا سكريبت -->
+            </div>
+        </section>
+    </main>
+
+    <!-- درج خيارات الطلب -->
+    <div id="order-drawer" class="drawer-mask hidden">
+        <div class="side-drawer">
+            <div class="drawer-head">
+                <h3 id="d-item-title">تخصيص الطلب</h3>
+                <span class="close-drawer" onclick="closeDrawer()">&times;</span>
+            </div>
+            <div class="drawer-scroll">
+                <div class="step-box">
+                    <label>نوع الورق / الخامة</label>
+                    <select id="material" onchange="calculate()">
+                        <option value="0">عادي (اقتصادي)</option>
+                        <option value="5">فاخر مقوى (+5 ريال)</option>
+                        <option value="10">مخملي ملكي (+10 ريال)</option>
+                    </select>
+                </div>
+                <div class="step-box">
+                    <label>الملاحظات والمقاسات</label>
+                    <textarea id="d-notes" placeholder="ادخل المقاسات أو أي تفاصيل إضافية..."></textarea>
+                </div>
+                <div class="total-card">
+                    <h3>الإجمالي: <span id="d-total">0</span> ريال</h3>
+                </div>
+                <button class="btn-whatsapp" onclick="confirmWA()">
+                    تأكيد وإضافة للسلة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم طباعة بوكسات المطور -->
+    <section class="boxes-section" id="boxes-area">
+        <div class="container-fluid">
+            <div class="sec-header-flex">
+                <h2>طباعة بوكسات</h2>
+                <a href="#" class="view-all-link">عرض الكل <i class="fas fa-chevron-left"></i></a>
+            </div>
+
+            <div class="products-grid" id="boxes-render">
+                <!-- سيتم توليد البوكسات التالية عبر الجافا سكريبت -->
+                <!-- مثال لشكل الكارت الواحد -->
+                <div class="product-card">
+                    <div class="p-img-box">
+                        <span class="price-badge">وصول إلى 0.73 ريال للحبة</span>
+                        <button class="wish-btn"><i class="far fa-heart"></i></button>
+                        <img src="images/box1.webp" alt="بوكس مثلث">
+                    </div>
+                    <div class="p-info">
+                        <h3 class="p-title">بوكس مثلث 6.8x7.5x11</h3>
+                        <p class="p-desc">بوكس ورق مقوى مع طباعة عالية الجودة</p>
+                        <div class="p-footer">
+                            <span class="main-price">0.01 ريال</span>
+                            <button class="add-to-cart-btn" onclick="openConfig('بوكس مثلث', 0.01)">
+                                إضافة للسلة <i class="fas fa-shopping-basket"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أرقام النجاح بتصميم الـ Cyber Cards -->
+    <section class="success-stats">
+        <div class="container-fluid">
+            <h2 class="sec-title-tech">لماذا يختارون برنتس؟</h2>
+            <div class="stats-grid-tech">
+                <div class="stat-card-tech">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3 class="counter" data-target="8000">+8000</h3>
+                        <p>عميل جرب خدماتنا</p>
+                    </div>
+                </div>
+                <div class="stat-card-tech">
+                    <div class="stat-icon"><i class="fas fa-globe-americas"></i></div>
+                    <div class="stat-info">
+                        <h3 class="counter" data-target="500">+500</h3>
+                        <p>شحنة دولية ناجحة</p>
+                    </div>
+                </div>
+                <div class="stat-card-tech">
+                    <div class="stat-icon"><i class="fas fa-comments"></i></div>
+                    <div class="stat-info">
+                        <h3 class="counter" data-target="160000">+160,000</h3>
+                        <p>رسالة تم الرد عليها</p>
+                    </div>
+                </div>
+                <div class="stat-card-tech">
+                    <div class="stat-icon"><i class="fas fa-store"></i></div>
+                    <div class="stat-info">
+                        <h3 class="counter" data-target="700">+700</h3>
+                        <p>متجر يستفيد شهرياً</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة بتصميم Modern Accordion -->
+    <section class="faq-modern">
+        <div class="container-fluid">
+            <div class="faq-header">
+                <h2>الأسئلة الشائعة</h2>
+                <div class="glow-line"></div>
+            </div>
+
+            <div class="faq-wrapper">
+                <!-- سؤال 1 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>هل يمكنني تغيير طلبي بعد الإضافة؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <p>نعم، يمكنك التعديل على الطلب قبل البدء في عملية الطباعة الفعلية من خلال التواصل مع الدعم
+                            الفني عبر واتساب.</p>
+                    </div>
+                </div>
+
+                <!-- سؤال 2 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>كيف يمكنني تحميل ملف التصميم؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <p>ببساطة، عند اختيار المنتج، سيظهر لك خيار "إرفاق ملف"، يمكنك رفع ملفات PDF أو JPG بدقة عالية
+                            لضمان جودة الطباعة.</p>
+                    </div>
+                </div>
+
+                <!-- سؤال 3 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>هل تتوفر خدمات تصميم شعارات؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <p>بالتأكيد، لدينا فريق مختص يقدم خدمات تصميم الشعارات والهويات البصرية الكاملة بأسعار تنافسية.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- الفوتر الإبداعي المطور -->
+    <footer class="creative-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 45C840 60 960 90 1080 105C1200 120 1320 120 1380 120L1440 120V0H1380C1320 0 1200 0 1080 0C960 0 840 0 720 0C600 0 480 0 360 0C240 0 120 0 60 0H0V120Z"
+                    fill="#f4f7fa" />
+            </svg>
+        </div>
+
+        <div class="footer-main">
+            <div class="footer-grid">
+                <!-- العمود 1: عن المنصة -->
+                <div class="f-col about">
+                    <div class="f-brand">
+                        <div class="logo-circle">P</div>
+                        <h3>Printnes</h3>
+                    </div>
+                    <p>مؤسسة سعودية متخصصة في ابتكار حلول الطباعة والمطبوعات الرقمية. نجمع بين دقة التنفيذ وجمال التصميم
+                        لنصل بفكرتك للعالم.</p>
+                    <div class="f-socials">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- العمود 2: روابط سريعة -->
+                <div class="f-col links">
+                    <h4>روابط تهمك</h4>
+                    <ul>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة الاستبدال</a></li>
+                        <li><a href="#">نظام المكافآت</a></li>
+                    </ul>
+                </div>
+
+                <!-- العمود 3: الدعم الفني -->
+                <div class="f-col links">
+                    <h4>خدمة العملاء</h4>
+                    <ul>
+                        <li><a href="#">تتبع طلبك</a></li>
+                        <li><a href="#">للشكاوي والاقتراحات</a></li>
+                        <li><a href="#">سياسة الطباعة والتصميم</a></li>
+                        <li><a href="#">لا تستطيع الوصول للمنتج؟</a></li>
+                    </ul>
+                </div>
+
+                <!-- العمود 4: تواصل معنا -->
+                <div class="f-col contact">
+                    <h4>ابقَ على تواصل</h4>
+                    <div class="c-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div class="c-info"><span>واتساب الدعم</span><a href="tel:+966554804857">+966 554 804 857</a>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <div class="c-info"><span>البريد الإلكتروني</span><a
+                                href="mailto:support@printnes.co">support@printnes.co</a></div>
+                    </div>
+                    <!-- إضافة نشرة بريدية مصغرة لشكل أكثر احترافية -->
+                    <div class="f-newsletter">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الشريط السفلي (حقوق ودفع) -->
+        <div class="footer-bottom">
+            <div class="bottom-container">
+                <div class="tax-info">
+                    <i class="fas fa-file-contract"></i> الرقم الضريبي: <span>310595349100003</span>
+                </div>
+                <div class="payment-methods">
+                    <img src="https://img.icons8.com/color/48/visa.png" alt="visa">
+                    <img src="https://img.icons8.com/color/48/mastercard.png" alt="mastercard">
+                    <img src="https://th.bing.com/th/id/OIP.WkkXDPl2_G33oHmarOnVlgHaD4?w=337&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="apple-pay">
+                </div>
+                <div class="copy">
+                    <span>Printnes 2024 &copy; صنع بكل حب في المملكة</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
